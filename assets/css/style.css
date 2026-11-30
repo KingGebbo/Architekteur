@@ -1190,6 +1190,13 @@ html.viewer-open {
   padding-top: 56px;
   border-top: 1px solid var(--line);
 }
+/* Füllt ein solcher Block eine ganze Sektion, trägt die Sektion bereits
+   Abstand und Trennlinie — dann entfallen sie hier. */
+.prozess--pur {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
 .prozess .slider {
   margin-top: 0;
 }
@@ -1273,6 +1280,13 @@ html.viewer-open {
    nichts. */
 .slider--breit .slider__slide img {
   aspect-ratio: 2320 / 1500;
+}
+/* Freies Feld: die Strecke bekommt ihr Seitenverhältnis direkt mitgegeben,
+   etwa style="--feld: 1485 / 1510". Nötig, wo die Blätter einer Strecke
+   schmaler sind als die üblichen Felder oben — sonst stünde links und
+   rechts unnötig viel Papier. */
+.slider--feld .slider__slide img {
+  aspect-ratio: var(--feld);
 }
 /* Eine hochformatige Seite behält die Höhe des Felds und steht schmaler
    darin. Ohne eigene Fläche dahinter — so wirkt sie als schmales Bild auf
