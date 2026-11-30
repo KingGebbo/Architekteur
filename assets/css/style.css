@@ -1210,8 +1210,8 @@ html.viewer-open {
 }
 /* Ein feststehendes Bild neben dem Text, ohne Durchklicken. Es ist genau so
    hoch wie die Textspalte: oben auf Höhe der großen Überschrift, unten auf
-   einer Linie mit dem letzten Absatz. Die Zeichnung wird dabei nie
-   angeschnitten — sie steht so groß wie möglich mittig in diesem Feld. */
+   einer Linie mit dem letzten Absatz. Die Zeichnung füllt diese Höhe ganz
+   aus; was dafür zu viel ist, wird links abgeschnitten. */
 .prozess--buendig {
   align-items: stretch;
 }
@@ -1225,7 +1225,15 @@ html.viewer-open {
   flex: 1 1 auto;
   min-height: 0;
   height: auto;
-  object-fit: contain;
+  object-fit: cover;
+  /* rechts bündig: beschnitten wird allein die linke Seite */
+  object-position: 100% 50%;
+}
+/* Einspaltig steht die Zeichnung unter dem Text und wird nicht beschnitten. */
+@media (max-width: 900px) {
+  .prozess__bild img {
+    object-fit: contain;
+  }
 }
 .prozess__bild figcaption {
   flex: none;
