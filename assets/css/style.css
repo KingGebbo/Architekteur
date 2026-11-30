@@ -1241,6 +1241,11 @@ html.viewer-open {
 .slider__track::-webkit-scrollbar {
   display: none;
 }
+/* Ein einzelnes Bild im Rahmen einer Strecke: nichts zu ziehen. */
+.slider--einzeln .slider__track {
+  cursor: default;
+  overflow: hidden;
+}
 .slider__track.is-dragging {
   cursor: grabbing;
   scroll-snap-type: none;
