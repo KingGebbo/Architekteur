@@ -87,7 +87,7 @@ innerhalb von etwa 30 Sekunden neu. Du musst nichts weiter tun.
    | Startseite / Profil           | `index.html`                |
    | Projekt 1, Gut Melb           | `projekt-1-gut-melb.html`   |
    | Projekt 2, Kunsthof           | `projekt-2-kunsthof.html`   |
-   | Projekt 3 (Platzhalter)       | `projekt-3.html`            |
+   | Projekt 3, Knitthotel         | `projekt-3-knitthotel.html` |
    | Kunst, persönliche Arbeiten   | `kunst.html`                |
    | Kontakt, Impressum            | `kontakt.html`              |
    | Farben, Schrift, Abstände     | `assets/css/style.css`      |
@@ -178,16 +178,12 @@ So sieht ein ausgefülltes Werk aus:
 angeschnitten. Fotografiere frontal und beschneide auf das Werk selbst, ohne
 Wand und Rahmen drumherum. 1500–2500 Pixel an der langen Kante genügen.
 
-### 2. Projekt 3
+### 2. Projekt 3, Knitthotel
 
-Die Seite steht als Gerüst bereit (`projekt-3.html`). Am einfachsten: den
-Aufbau von `projekt-2-kunsthof.html` kopieren und die Texte ersetzen.
-
-### 3. Knitthotel wieder aufnehmen
-
-Das Knitthotel-Projekt ist von der Seite genommen, aber nicht verloren: Der
-komplette Stand liegt im Zweig `archiv/knitthotel`. Sag Bescheid, wenn du
-daran weiterarbeiten willst — dann wird es zurückgeholt und überarbeitet.
+Das Knitthotel ist wieder auf der Website (`projekt-3-knitthotel.html`). Es
+zeigt den Stand von Januar 2025; Bilder und Texte werden Schritt für Schritt
+überarbeitet. Der ursprüngliche Stand liegt unverändert im Zweig
+`archiv/knitthotel`, falls etwas zurückgeholt werden muss.
 
 Zur Modulnummer, falls es so weit ist: In der Dokumentation standen zwei
 verschiedene Angaben — die zweite Seite nennt „BA 3.4.2 Entwurfsatelier IV,

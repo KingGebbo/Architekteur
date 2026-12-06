@@ -19,7 +19,7 @@ Reines HTML, CSS und rund 50 Zeilen JavaScript.
 | Profil     | `index.html`                 | vollständig                     |
 | Projekt 01 | `projekt-1-gut-melb.html`    | vollständig                     |
 | Projekt 02 | `projekt-2-kunsthof.html`    | vollständig                     |
-| Projekt 03 | `projekt-3.html`             | Platzhalter                     |
+| Projekt 03 | `projekt-3-knitthotel.html`  | vollständig                     |
 | Kunst      | `kunst.html`                 | Gerüst, Werke folgen            |
 | Kontakt    | `kontakt.html`               | inkl. Impressum und Datenschutz |
 | 404        | `404.html`                   | —                               |
