@@ -1273,16 +1273,19 @@ html.viewer-open {
   grid-row: 2;
   margin-top: 24px;
   align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-/* Der Rahmen trägt nichts zur Zeilenhöhe bei — die gibt allein die Liste
-   vor. Deshalb liegt das Bild darin absolut. */
-.prozess__rahmen {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+}
+/* Weder Rahmen noch Bildunterschrift tragen zur Zeilenhöhe bei — die gibt
+   allein die Liste vor. Beide liegen deshalb absolut.
+   17 px oben und 19 px unten sind der Abstand von der Kante des ersten und
+   letzten Listeneintrags bis zu den Buchstaben: so steht die Abbildung
+   bündig mit dem sichtbaren Text, nicht mit dem unsichtbaren Kasten. */
+.prozess__rahmen {
+  position: absolute;
+  top: 17px;
+  bottom: 19px;
+  left: 0;
+  right: 0;
 }
 .prozess__rahmen img {
   position: absolute;
@@ -1292,16 +1295,33 @@ html.viewer-open {
   object-fit: cover;
 }
 .prozess__neben figcaption {
-  flex: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   padding-top: 10px;
 }
-@media (max-width: 900px) {
-  /* Einspaltig steht die Abbildung unter dem Text und wird nicht beschnitten. */
+/* Platz für die Bildunterschrift, die unter der Zeile hängt. */
+.prozess--zeilen {
+  padding-bottom: 52px;
+}
+/* Unter 1100 px wird die Textspalte so schmal, dass die Liste stark in die
+   Höhe wächst — die Abbildung müsste dann so viel Breite abgeben, dass die
+   Zeichnung selbst angeschnitten würde. Deshalb steht sie dort unter dem
+   Text und bleibt vollständig. */
+@media (max-width: 1100px) {
+  .prozess--zeilen {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
   .prozess--zeilen .prozess__kopf,
   .prozess--zeilen .prozess__liste,
   .prozess--zeilen .prozess__neben {
     grid-column: 1;
     grid-row: auto;
+  }
+  .prozess--zeilen .prozess__neben {
+    position: static;
   }
   .prozess__rahmen {
     position: static;
@@ -1310,6 +1330,9 @@ html.viewer-open {
     position: static;
     height: auto;
     object-fit: contain;
+  }
+  .prozess__neben figcaption {
+    position: static;
   }
 }
 .prozess__text .eyebrow {
