@@ -1047,6 +1047,13 @@ img[data-zoom]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* Ein hochformatiges Blatt nutzt die ganze Spaltenbreite. Es wird dadurch
+   höher als die übrigen Tafeln — gewollt, sonst stünde links und rechts
+   die halbe Spalte leer. */
+.plate--breit figure img {
+  width: 100%;
+  max-height: none;
+}
 .plate figcaption {
   padding-top: 10px;
 }
