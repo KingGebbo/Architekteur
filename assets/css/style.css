@@ -1251,6 +1251,67 @@ html.viewer-open {
     margin-top: 45px;
   }
 }
+/* Variante mit zwei Zeilen: Überschrift und Einleitung stehen allein links,
+   die Abbildung rechts setzt erst auf Höhe des ersten Listeneintrags an und
+   ist genau so hoch wie die Liste. Was dafür zu viel ist, wird mittig
+   weggeschnitten — bei den bisherigen Blättern trifft das nur den
+   weißen Rand. */
+.prozess--zeilen {
+  align-items: start;
+}
+.prozess--zeilen .prozess__kopf {
+  grid-column: 1;
+  grid-row: 1;
+}
+.prozess--zeilen .prozess__liste {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 24px;
+}
+.prozess--zeilen .prozess__neben {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 24px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* Der Rahmen trägt nichts zur Zeilenhöhe bei — die gibt allein die Liste
+   vor. Deshalb liegt das Bild darin absolut. */
+.prozess__rahmen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.prozess__rahmen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.prozess__neben figcaption {
+  flex: none;
+  padding-top: 10px;
+}
+@media (max-width: 900px) {
+  /* Einspaltig steht die Abbildung unter dem Text und wird nicht beschnitten. */
+  .prozess--zeilen .prozess__kopf,
+  .prozess--zeilen .prozess__liste,
+  .prozess--zeilen .prozess__neben {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .prozess__rahmen {
+    position: static;
+  }
+  .prozess__rahmen img {
+    position: static;
+    height: auto;
+    object-fit: contain;
+  }
+}
 .prozess__text .eyebrow {
   margin-bottom: 14px;
 }
