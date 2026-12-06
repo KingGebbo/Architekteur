@@ -533,6 +533,41 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
     });
 
+    /* Die grosse Strecke am Seitenanfang blaettert von selbst weiter, solange
+       sie im Bild ist. Sie pausiert beim Ueberfahren mit der Maus, bei
+       Tastaturfokus, in einem Hintergrundtab und nach jedem Eingriff von
+       Hand — dann faengt die Wartezeit von vorn an. Die kleinen Strecken
+       neben dem Text bleiben stehen. */
+    if (!slider.closest('.prozess') && !reduce && 'IntersectionObserver' in window) {
+      var TAKT = 10000;
+      var uhr = null;
+      var imBild = false;
+      var ruht = false;
+
+      var stellen = function () {
+        if (uhr) { clearInterval(uhr); uhr = null; }
+        if (imBild && !ruht && !document.hidden) {
+          uhr = setInterval(function () { go(index + 1); }, TAKT);
+        }
+      };
+
+      /* Als "im Bild" gilt die Strecke, sobald sie das mittlere Drittel des
+         Fensters beruehrt. Ein fester Anteil der Bildhoehe taugt dafuer
+         nicht: je nach Fenster und Seite liegt er mal knapp darueber, mal
+         knapp darunter. */
+      new IntersectionObserver(function (eintraege) {
+        imBild = eintraege[0].isIntersecting;
+        stellen();
+      }, { threshold: 0, rootMargin: '-15% 0px -15% 0px' }).observe(slider);
+
+      slider.addEventListener('mouseenter', function () { ruht = true; stellen(); });
+      slider.addEventListener('mouseleave', function () { ruht = false; stellen(); });
+      slider.addEventListener('focusin', function () { ruht = true; stellen(); });
+      slider.addEventListener('focusout', function () { ruht = false; stellen(); });
+      document.addEventListener('visibilitychange', stellen);
+      track.addEventListener('scroll', function () { if (!ruht) stellen(); });
+    }
+
     sync();
   });
 })();
