@@ -1447,7 +1447,10 @@ html.viewer-open {
   border: none;
   background: none;
   cursor: pointer;
-  opacity: 0;
+  /* --wink setzt das Skript beim ersten Vorbeiscrollen kurz auf 1 und
+     laesst es dann gegen 0 laufen. Ohne Skript bleibt es bei 0, die
+     Pfeile erscheinen dann wie bisher nur beim Ueberfahren. */
+  opacity: var(--wink, 0);
   transition: opacity 0.25s ease;
   color: var(--ink);
 }

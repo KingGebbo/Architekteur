@@ -536,3 +536,61 @@
     sync();
   });
 })();
+
+/* Hinweis auf die Bildstrecken neben dem Text — beim ersten Vorbeiscrollen
+   blitzen die Pfeile kurz auf und werden dann blasser, damit auffaellt, dass
+   sich dort durchklicken laesst. Danach verhalten sie sich wie immer: sie
+   erscheinen beim Ueberfahren. Jede Strecke bekommt den Hinweis genau einmal. */
+(function () {
+  'use strict';
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  var strecken = document.querySelectorAll('.prozess [data-slider]');
+  if (!strecken.length) return;
+
+  var HALTEN = 1100;   /* so lange bleibt der Hinweis voll sichtbar */
+  var ZEIT = 2400;     /* danach verblasst er in dieser Zeit von selbst */
+  var WEG = 420;       /* oder nach so vielen weitergescrollten Pixeln */
+
+  var offene = [];
+  var laeuft = false;
+
+  function hoehe() {
+    return window.scrollY || window.pageYOffset || 0;
+  }
+
+  function schritt(jetzt) {
+    var y = hoehe();
+    for (var i = offene.length - 1; i >= 0; i--) {
+      var e = offene[i];
+      var durchScrollen = (y - e.start) / WEG;
+      var durchZeit = (jetzt - e.zeit - HALTEN) / ZEIT;
+      var anteil = 1 - Math.max(durchScrollen, durchZeit, 0);
+      if (anteil <= 0) {
+        e.el.style.removeProperty('--wink');
+        offene.splice(i, 1);
+      } else {
+        e.el.style.setProperty('--wink', Math.min(1, anteil).toFixed(3));
+      }
+    }
+    if (offene.length) requestAnimationFrame(schritt);
+    else laeuft = false;
+  }
+
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (eintrag) {
+      if (!eintrag.isIntersecting) return;
+      beobachter.unobserve(eintrag.target);
+      eintrag.target.style.setProperty('--wink', '1');
+      offene.push({ el: eintrag.target, start: hoehe(), zeit: performance.now() });
+    });
+    if (offene.length && !laeuft) {
+      laeuft = true;
+      requestAnimationFrame(schritt);
+    }
+  }, { rootMargin: '0px 0px -25% 0px' });
+
+  Array.prototype.forEach.call(strecken, function (s) { beobachter.observe(s); });
+})();
