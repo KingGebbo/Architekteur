@@ -1282,8 +1282,8 @@ html.viewer-open {
    bündig mit dem sichtbaren Text, nicht mit dem unsichtbaren Kasten. */
 .prozess__rahmen {
   position: absolute;
-  top: 17px;
-  bottom: 19px;
+  top: var(--oben, 17px);
+  bottom: var(--unten, 19px);
   left: 0;
   right: 0;
 }
