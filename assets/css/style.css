@@ -100,6 +100,10 @@ img,
 svg {
   display: block;
   max-width: 100%;
+  /* height: auto ist noetig. Ohne die Regel gilt das height-Attribut aus dem
+     HTML als feste Hoehe, waehrend max-width die Breite begrenzt — das Bild
+     wird dann in die Laenge gezogen. */
+  height: auto;
 }
 h1,
 h2,
